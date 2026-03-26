@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>NEXUS AI | Mentor + Testador Evolutivo</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 20% 30%, #03050b, #000000);
+    min-height: 100vh;
+    color: #eef5ff;
+    overflow-x: hidden;
+}
+
+/* Fundo tecnológico com grades */
+.tech-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: 
+        linear-gradient(90deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.glow-orb {
+    position: fixed;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(0, 180, 255, 0.15), transparent 70%);
+    top: -20%;
+    right: -20%;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    animation: float 20s infinite alternate;
+}
+
+.glow-orb-2 {
+    position: fixed;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(138, 43, 226, 0.12), transparent 70%);
+    bottom: -10%;
+    left: -10%;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    animation: float 18s infinite alternate-reverse;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(5%, 5%) scale(1.1); }
+}
+
+/* Container principal */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Header futurista */
+.hero {
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(0, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    padding: 0.3rem 1rem;
+    border-radius: 40px;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    color: #0ff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff, #00ffff, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 30px rgba(0,255,255,0.2);
+}
+
+.sub {
+    font-size: 1.1rem;
+    opacity: 0.7;
+    border-bottom: 1px solid rgba(0,255,255,0.2);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+/* Área principal - sem quadros tradicionais */
+.input-zone {
+    margin-bottom: 3rem;
+}
+
+.glass-panel {
+    background: rgba(8, 12, 25, 0.55);
+    backdrop-filter: blur(12px);
+    border-radius: 2rem;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    padding: 2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.glass-panel:hover {
+    border-color: rgba(0, 255, 255, 0.5);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.1);
+}
+
+.label-tech {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 500;
+    color: #0ff;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.label-tech i {
+    font-style: normal;
+    font-size: 1.2rem;
+}
+
+.input-futuristic {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 1.2rem;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    color: #fff;
+    font-family: inherit;
+    transition: all 0.2s;
+    margin-bottom: 1.5rem;
+}
+
+.input-futuristic:focus {
+    outline: none;
+    border-color: #0ff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.btn-neon {
+    background: linear-gradient(90deg, #00ccff, #a020f0);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 2rem;
+    font-weight: bold;
+    font-size: 1rem;
+    color: white;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.4);
+    font-family: inherit;
+}
+
+.btn-neon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(0, 200, 255, 0.7);
+    filter: brightness(1.05);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #0ff;
+    box-shadow: none;
+    padding: 0.7rem 1.5rem;
+}
+
+.btn-outline:hover {
+    background: rgba(0, 255, 255, 0.1);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+}
+
+/* Terminal output */
+.terminal {
+    background: #01010ae0;
+    backdrop-filter: blur(16px);
+    border-radius: 1.5rem;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    overflow: hidden;
+    margin-top: 1rem;
+    font-family: 'Fira Code', 'JetBrains Mono', monospace;
+}
+
+.terminal-header {
+    background: rgba(0, 20, 30, 0.7);
+    padding: 0.8rem 1.5rem;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5f56;
+}
+
+.dot:nth-child(2) { background: #ffbd2e; }
+.dot:nth-child(3) { background: #27c93f; }
+
+.terminal-title {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #0ff;
+    opacity: 0.8;
+}
+
+.terminal-body {
+    padding: 1.8rem;
+    min-height: 380px;
+    max-height: 600px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.65;
+    font-size: 0.9rem;
+    color: #b0f0ff;
+}
+
+/* Status animado */
+.status-container {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+}
+
+.led {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #0f0;
+    box-shadow: 0 0 6px #0f0;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.4; transform: scale(0.8);}
+    100% { opacity: 1; transform: scale(1.2);}
+}
+
+.led-red {
+    background: #ff3366;
+    box-shadow: 0 0 6px #ff3366;
+}
+
+.status-text {
+    font-family: monospace;
+    letter-spacing: 0.5px;
+}
+
+/* Cards minimal tech para info */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin-top: 3rem;
+}
+
+.feature-item {
+    background: rgba(0, 10, 20, 0.4);
+    backdrop-filter: blur(4px);
+    border-left: 2px solid #0ff;
+    padding: 1rem 1.2rem;
+    border-radius: 0.8rem;
+    transition: 0.2s;
+}
+
+.feature-item:hover {
+    background: rgba(0, 255, 255, 0.05);
+    transform: translateX(5px);
+}
+
+.feature-item h4 {
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: #0ff;
+    margin-bottom: 0.3rem;
+}
+
+.feature-item p {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+/* Scroll custom */
+.terminal-body::-webkit-scrollbar {
+    width: 5px;
+}
+.terminal-body::-webkit-scrollbar-track {
+    background: #001020;
+}
+.terminal-body::-webkit-scrollbar-thumb {
+    background: #0ff;
+    border-radius: 10px;
+}
+
+/* Copiar toast */
+.toast-tech {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f212ecc;
+    backdrop-filter: blur(16px);
+    border: 1px solid #0ff;
+    color: #0ff;
+    padding: 0.6rem 1.8rem;
+    border-radius: 40px;
+    font-family: monospace;
+    font-size: 0.8rem;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+/* Responsivo */
+@media (max-width: 760px) {
+    .container {
+        padding: 1rem;
+    }
+    h1 {
+        font-size: 2.2rem;
+    }
+    .glass-panel {
+        padding: 1.2rem;
+    }
+    .terminal-body {
+        padding: 1rem;
+        font-size: 0.8rem;
+    }
+}
+</style>
+</head>
+<body>
+<div class="tech-bg"></div>
+<div class="glow-orb"></div>
+<div class="glow-orb-2"></div>
+
+<div class="container">
+    <div class="hero">
+        <div class="badge">⚡ POLLINATIONS CORE v2.0</div>
+        <h1>AI MENTOR<br>+ TEST LAB</h1>
+        <div class="sub">adaptive intelligence • benchmark • neural planning</div>
+    </div>
+
+    <div class="input-zone">
+        <div class="glass-panel">
+            <div class="label-tech">
+                <i>⎋</i> TARGET OBJECTIVE
+            </div>
+            <input type="text" id="goal" class="input-futuristic" placeholder="> define your learning vector... (ex: 'quantum computing basics' / 'react advanced patterns')" value="fullstack AI engineering">
+            <div style="display: flex; gap: 1rem; justify-content: flex-end; flex-wrap: wrap;">
+                <button id="generateBtn" class="btn-neon" onclick="gerarPlanoIA()">
+                    <span>⟁</span> EXECUTE MENTOR PROTOCOL
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terminal de saída -->
+    <div class="terminal">
+        <div class="terminal-header">
+            <div class="terminal-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <div class="terminal-title">NEXUS_TERMINAL :: AI_MENTOR_OUTPUT.log</div>
+            <button id="copyTerminalBtn" class="btn-outline btn-neon" style="padding: 0.2rem 1rem; font-size: 0.7rem;" onclick="copiarSaida()">📋 COPY</button>
+        </div>
+        <div class="terminal-body" id="terminalOutput">
+            <span style="opacity:0.6;">$ waiting for objective...<br>$ system ready. input your target and launch mentor protocol.</span>
+        </div>
+        <div class="status-container" style="padding: 0.6rem 1.8rem; border-top: 1px solid rgba(0,255,255,0.1);">
+            <div class="led" id="statusLed"></div>
+            <div class="status-text" id="statusMsg">IDLE | listening</div>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="feature-item">
+            <h4>🔬 AI BENCHMARK</h4>
+            <p>Teste automático de 3 arquiteturas: GPT-cluster, Code copilot, reasoning engine.</p>
+        </div>
+        <div class="feature-item">
+            <h4>⚡ POLLINATIONS ENGINE</h4>
+            <p>Geração de planos adaptativos com latência mínima e contexto dinâmico.</p>
+        </div>
+        <div class="feature-item">
+            <h4>📡 NEURAL MENTOR</h4>
+            <p>Estratégias personalizadas + análise comparativa de ferramentas IA.</p>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast-tech">✓ copiado para o clipboard</div>
+
+<script>
+// POLLINATIONS.AI INTEGRATION
+const API_URL = "https://text.pollinations.ai/";
+
+const goalInput = document.getElementById("goal");
+const generateBtn = document.getElementById("generateBtn");
+const terminalBody = document.getElementById("terminalOutput");
+const statusMsgDiv = document.getElementById("statusMsg");
+const statusLed = document.getElementById("statusLed");
+
+let lastRawOutput = "";
+
+// Helper para atualizar status (visual)
+function setStatus(message, isWorking = true) {
+    statusMsgDiv.innerText = message;
+    if (isWorking) {
+        statusLed.style.background = "#ffaa33";
+        statusLed.style.boxShadow = "0 0 8px #ffaa33";
+        statusLed.style.animation = "pulse 0.8s infinite";
+    } else {
+        statusLed.style.background = "#0f0";
+        statusLed.style.boxShadow = "0 0 6px #0f0";
+        statusLed.style.animation = "pulse 1.5s infinite";
+    }
+}
+
+function setErrorStatus(message) {
+    statusMsgDiv.innerText = message;
+    statusLed.style.background = "#ff3366";
+    statusLed.style.boxShadow = "0 0 8px #ff3366";
+}
+
+function setSuccessIdle() {
+    statusMsgDiv.innerText = "READY | last sync ok";
+    statusLed.style.background = "#0f0";
+    statusLed.style.boxShadow = "0 0 6px #0f0";
+}
+
+function showTypingEffect(text, targetElement, rawFullText) {
+    // Efeito simples de digitação (opcional, mas mantemos rápido)
+    if(!text) return;
+    targetElement.innerHTML = text.replace(/\n/g, '<br>').replace(/```(\w*)\n([\s\S]*?)```/g, '<pre style="background:#001018; padding:0.6rem; border-radius:0.5rem; border-left: 2px solid #0ff; overflow-x:auto;"><code>$2</code></pre>');
+}
+
+// Construir prompt técnico + teste de IAs
+function buildAdvancedPrompt(objetivo) {
+    return `Você é um sistema de mentoria de inteligência artificial de última geração. Crie um **plano técnico e estratégico** para: "${objetivo}".
+
+📡 FORMATO EXATO (use markdown limpo, emojis tecnológicos):
+
+## 🧬 OBJETIVO PRINCIPAL
+[descrição do alvo final, métricas de sucesso]
+
+## ⚙️ ARQUITETURA DE APRENDIZADO
+- **Fase 1 (Assimilação):** [tópicos, recursos]
+- **Fase 2 (Síntese):** [prática avançada, projetos modulares]
+- **Fase 3 (Expansão):** [otimização, contribuições reais]
+
+## 🤖 AI BENCHMARK (Teste de IAs para este domínio)
+| IA | Melhor aplicação | Eficiência estimada |
+|---|---|---|
+| **GPT-4 Turbo (Pollinations)** | Fundamentos teóricos, arquitetura de soluções | ★★★★★ |
+| **Copilot / Cursor** | Geração de código, debug, autocomplete contextual | ★★★★☆ |
+| **Claude / Gemini** | Organização de knowledge base, revisão estrutural | ★★★★☆ |
+
+**Análise:** descreva como cada IA acelera o roadmap.
+
+## 🧠 ESTRATÉGIA HÍBRIDA (MENTOR + IA)
+Combine as ferramentas para maximizar resultados: [explicação detalhada]
+
+## 🚀 PRÓXIMOS PASSOS IMEDIATOS
+1. Ação concreta 1
+2. Ação concreta 2
+3. Ação concreta 3 (com prompt de IA recomendado)
+
+## 💠 META BONUS
+Dica de ferramenta pouco conhecida + recurso premium free.
+
+Seja direto, técnico, inspirador. Use formatação limpa, evite frases genéricas. Destaque sempre a integração com IAs.
+`;
+}
+
+// Função principal com Pollinations
+async function gerarPlanoIA() {
+    const objetivo = goalInput.value.trim();
+    if (!objetivo) {
+        terminalBody.innerHTML = `<span style="color:#ff6680;">⚠ ERROR: objective cannot be null. input a valid target.</span>`;
+        setErrorStatus("ERROR: missing objective");
+        return;
+    }
+
+    // UI loading state
+    generateBtn.disabled = true;
+    generateBtn.innerHTML = '<span>⌛</span> EXECUTING...';
+    terminalBody.innerHTML = `<span style="color:#88ddff;">⟳ connecting to Pollinations.ai neural fabric...</span><br><span style="opacity:0.7;">> generating strategic plan + benchmarking IAs...</span>`;
+    setStatus("PROCESSING | Pollinations inference", true);
+    lastRawOutput = "";
+
+    const prompt = buildAdvancedPrompt(objetivo);
+
+    try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 60000);
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                messages: [
+                    {
+                        role: "system",
+                        content: "Você é um mentor tecnológico, especialista em IA, desenvolvimento e inovação. Suas respostas são estruturadas, com análise comparativa de ferramentas de inteligência artificial, usando tom futurista e preciso. Sempre inclui tabelas de benchmark e planos acionáveis."
+                    },
+                    {
+                        role: "user",
+                        content: prompt
+                    }
+                ],
+                model: "openai",
+                temperature: 0.75,
+                max_tokens: 2000
+            })
+        });
+
+        clearTimeout(timeoutId);
+
+        if (!response.ok) {
+            throw new Error(`API responded with status ${response.status}`);
+        }
+
+        const data = await response.json();
+        let planText = "";
+
+        if (data.choices && data.choices[0] && data.choices[0].message) {
+            planText = data.choices[0].message.content;
+        } else if (data.response) {
+            planText = data.response;
+        } else if (data.content) {
+            planText = data.content;
+        } else if (typeof data === "string") {
+            planText = data;
+        } else {
+            planText = "⚠ Resposta inesperada do servidor. Tente novamente com um objetivo mais específico.";
+        }
+
+        if (!planText || planText.length < 40) {
+            throw new Error("Output muito curto ou vazio da IA.");
+        }
+
+        // Enriquece com garantia de benchmark caso a IA omita (raro, mas seguro)
+        if (!planText.includes("AI BENCHMARK") && !planText.includes("Teste de IAs")) {
+            planText += `\n\n---\n**⚡ AI BENCHMARK (Pollinations augmented):**\n- **ChatGPT/Pollinations:** Ideal para conceitos e raciocínio.\n- **Copilot:** Perfeito para implementação de código.\n- **Claude:** Síntese e documentação.\nUse as três para acelerar o domínio em "${objetivo}".`;
+        }
+
+        lastRawOutput = planText;
+        const formattedHtml = planText
+            .replace(/\n/g, '<br>')
+            .replace(/\|(.*?)\|/g, (match) => `<span style="background:#0a1428; padding:0 0.2rem;">${match}</span>`)
+            .replace(/### (.*?)(<br>|$)/g, '<span style="color:#0ff; font-weight:bold; display:block; margin-top:0.5rem;">✦ $1</span>')
+            .replace(/## (.*?)(<br>|$)/g, '<span style="color:#aaffdd; font-size:1.1rem; font-weight:bold; display:block; margin:0.8rem 0 0.3rem;">▌ $1</span>')
+            .replace(/\*\*(.*?)\*\*/g, '<strong style="color:#fff;">$1</strong>')
+            .replace(/```(\w*)\n([\s\S]*?)```/g, '<pre style="background:#000c14; padding:0.6rem; border-radius:8px; border-left:3px solid #0ff; margin:0.5rem 0; overflow-x:auto;"><code>$2</code></pre>');
+
+        terminalBody.innerHTML = formattedHtml;
+        setSuccessIdle();
+        setStatus("SYNC COMPLETE | benchmark active", false);
+        generateBtn.disabled = false;
+        generateBtn.innerHTML = '<span>⟁</span> EXECUTE MENTOR PROTOCOL';
+
+    } catch (err) {
+        console.error("Pollinations error:", err);
+        let errMsg = err.message;
+        if (err.name === "AbortError") errMsg = "Timeout: A IA demorou para responder. Verifique rede ou tente um objetivo mais curto.";
+
+        terminalBody.innerHTML = `<span style="color:#ff5577;">❌ ERRO NA INFERÊNCIA: ${errMsg}</span><br><br><span style="opacity:0.7;">⟳ Tente novamente ou refine o objetivo. Pollinations requer conexão estável.</span>`;
+        setErrorStatus(`FAIL: ${errMsg.substring(0, 50)}`);
+        generateBtn.disabled = false;
+        generateBtn.innerHTML = '<span>⟁</span> EXECUTE MENTOR PROTOCOL';
+    }
+}
+
+// Copiar conteúdo do terminal sem formatação HTML, mas com texto puro (mais útil)
+function copiarSaida() {
+    let textoParaCopiar = lastRawOutput;
+    if (!textoParaCopiar || textoParaCopiar === "") {
+        // Se não tiver raw, tenta extrair do terminalBody texto plano
+        const terminalDiv = document.getElementById("terminalOutput");
+        textoParaCopiar = terminalDiv.innerText || terminalDiv.textContent;
+        if (!textoParaCopiar || textoParaCopiar.includes("waiting for objective")) {
+            showToast("⚠ Nenhum plano gerado ainda. Execute o mentor primeiro.");
+            return;
+        }
+    }
+    navigator.clipboard.writeText(textoParaCopiar).then(() => {
+        showToast("✓ Dados do mentor copiados para área de transferência");
+    }).catch(() => {
+        showToast("Erro ao copiar, tente selecionar manualmente");
+    });
+}
+
+function showToast(msg) {
+    const toastEl = document.getElementById("toast");
+    toastEl.style.opacity = "1";
+    toastEl.innerText = msg;
+    setTimeout(() => {
+        toastEl.style.opacity = "0";
+    }, 2000);
+}
+
+// Enter no input para ativar
+goalInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        gerarPlanoIA();
+    }
+});
+
+// Inicialização com exemplo interativo
+window.addEventListener("DOMContentLoaded", () => {
+    setStatus("IDLE | waiting for target", false);
+    // pequeno placeholder dinâmico
+    goalInput.placeholder = "> ex: AI engineering, blockchain dev, data science mastery...";
+});
+</script>
+</body>
+</html>
